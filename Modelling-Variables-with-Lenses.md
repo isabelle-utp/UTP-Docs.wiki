@@ -1,6 +1,3 @@
-
-# Modelling Variables with Lenses
-
 Variables in Isabelle/UTP are modelled using [lenses](http://www.seas.upenn.edu/~harmony/), rather than as explicitly named entities. It is therefore crucial to understand the basics of lenses in order to correctly model program state in Isabelle/UTP. A lens $x : V \Longrightarrow S$ shows how a given type V can be viewed from "larger" source type S, as illustrated below (the hatched region of the source corresponds to the view).
 
 ![image](https://user-images.githubusercontent.com/4542398/204580745-1f3b1ea0-3898-4989-9b91-20b9637d5119.png)
