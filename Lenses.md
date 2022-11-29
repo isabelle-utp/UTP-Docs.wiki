@@ -19,3 +19,7 @@ For example, independence can be used to state that two variables are different,
 * **One lens**: $1_L : S \Longrightarrow S$, a lens whose view is the same as the source and thus is maximally distinguishing of the source type. It is therefore the largest lens ordered by sublens.
 * **Composition**: $x \mathop{;_L} y$ for $x : V_1 \Longrightarrow V_2$ and $y : V_2 \Longrightarrow S$ constructs a "longer" lens that identifies the source type of x with the view type of y.
 * **Summation**: $x \mathop{+_L} y : V_1 \times V_2 \Longrightarrow S$ for $x : V_1 \Longrightarrow S$ and $y : V_2 \Longrightarrow S$, observes the view types of $x$ and $y$ simultaneously.
+
+The one lens can be used to refer to the entire state-space of a program. The sum lens can be used to collect variables in sets, to semantically characterise multiple variables. For example, assuming that $x$, $y$, and $z$ are independent lenses, then the characteristic set $\{x, y, z\}$ can be expressed as $x \mathop{+_L} y \mathop{+_L} z$, that is the lens that views all three lenses' regions simultaneously.
+
+These operators also have an associated set of intuitive algebraic laws, for example $0_L \mathop{+_L} X \approx_L X$ (which also hints at why it is important that equivalence is heterogeneously types). For more information, please see our [Science of Computer Programming paper](https://doi.org/10.1016/j.scico.2020.102510).
