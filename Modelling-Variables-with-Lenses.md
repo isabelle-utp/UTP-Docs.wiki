@@ -4,13 +4,19 @@ Variables in Isabelle/UTP are modelled using [lenses](http://www.seas.upenn.edu/
 
 Lenses thus allow us to treat variables as different observations of the state-space of a predicate. Importantly, they are characterised semantically, rather than syntactically, using the put and get functions. Thus, meta-logical properties of variables, such as whether a program fragment depends on a variable, can be characterised as algebraic properties of these two functions. As is typical, we restrict lenses to the class of very well-behaved lenses, so that get and put are tied together in an appropriate way. In Isabelle/UTP laws that use lenses often have the proviso `vwb_lens x`, for example.
 
+## Properties
+
 We define the following core properties of lenses:
 
 * **Independence**: $x \bowtie y$, states that $x$ and $y$ observe disjoint regions of a common state-space.
 * **Sublens**: $x \subseteq_L y$, states that the view of $x$ is within the view of $y$.
 * **Equivalence**: $x \approx_L y$, states that two lenses observe equivalent regions.
 
-For example, independence can be used to state that two variables are different, which is useful in stating many laws of programming in UTP. More importantly, it allows us to semantically characterise state-space separation which is very important when modelling concurrency (cf. separation logic). These functions can be used to compare lenses with different view types; they must only share the same view type. We also define various basic lenses and lens combinators.
+For example, independence can be used to state that two variables are different, which is useful in stating many laws of programming in UTP. More importantly, it allows us to semantically characterise state-space separation which is very important when modelling concurrency (cf. separation logic). These functions can be used to compare lenses with different view types; they must only share the same view type. 
+
+## Operators
+
+We also define various basic lenses and lens combinators.
 
 * **Zero lens**: $0_L : () \Longrightarrow S$, a lens whose view is the unit type $()$ and thus cannot distinguish any state-spaces. It is the smallest lens ordered by sublens.
 * **One lens**: $1_L : S \Longrightarrow S$, a lens whose view is the same as the source and thus is maximally distinguishing of the source type. It is therefore the largest lens ordered by sublens.
