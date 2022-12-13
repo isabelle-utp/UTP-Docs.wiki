@@ -4,7 +4,7 @@ The main operators of the mechansied relational calculus and their types are giv
 
 * **Sequential composition**: ``P ;; Q``, for ``P :: (α, β) urel`` and ``Q :: (β, γ) rel``
 * **Conditional** (infix if-then-else): ``P ◃ b ▹ Q``, for ``P, Q :: (α,β) rel`` and ``b :: α upred``
-* **Assignment**: ``⟨σ⟩<sub>a</sub> :: α hrel``, ``for σ :: α ⇒ α``
+* **Assignment**: ``⟨σ⟩ :: α hrel``, ``for σ :: α ⇒ α``
 * **Identity** (skip): ``II :: α hrel``
 * **Universal** relation: ``true :: (α,β) rel``
 * **Empty relation**: ``false :: (α,β) rel``
